@@ -91,9 +91,18 @@ public class LoggingAspect {
         System.out.println("logged before");
     }
 
-    //runs for specific class name
-    @After("within(com.example.SpringAOP_designpatterns.service.StudentService..*)")
+//    //runs for specific class name
+//    @After("within(com.example.SpringAOP_designpatterns.service.StudentService..*)")
+//    public void logAfterMethod(){
+//        System.out.println("logged after");
+//    }
+
+    //runs for the method with specific annotation -> could be custom annotation
+    @After("annotation(jdk.jfr.Timestamp)")
     public void logAfterMethod(){
         System.out.println("logged after");
     }
+
+
+
 } 
