@@ -1,6 +1,7 @@
 package com.example.SpringAOP_designpatterns.aspect;
 
 import com.example.SpringAOP_designpatterns.dto.Student;
+import com.example.SpringAOP_designpatterns.service.StudentService;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
@@ -98,11 +99,17 @@ public class LoggingAspect {
 //    }
 
     //runs for the method with specific annotation -> could be custom annotation
-    @After("annotation(jdk.jfr.Timestamp)")
+//    @After("annotation(jdk.jfr.Timestamp)")
+//    public void logAfterMethod(){
+//        System.out.println("logged after");
+//    }
+
+//    StudentService -> bean name is studentService
+
+//    runs for specific bean
+    @After("bean(studentService)")
     public void logAfterMethod(){
         System.out.println("logged after");
     }
-
-
 
 } 
