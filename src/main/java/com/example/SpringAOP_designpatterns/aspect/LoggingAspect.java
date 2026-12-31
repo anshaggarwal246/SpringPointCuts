@@ -86,8 +86,14 @@ public class LoggingAspect {
 //    }
 
     //it is valid
-    @Before("execution(* com.example.SpringAOP_designpatterns..*(..))")
+    @Before("execution(* com.example.SpringAOP_designpatterns.service.StudentService.*(..))")
     public void logBeforeMethod(){
         System.out.println("logged before");
+    }
+
+    //runs for specific class name
+    @After("within(com.example.SpringAOP_designpatterns.service.StudentService..*)")
+    public void logAfterMethod(){
+        System.out.println("logged after");
     }
 } 
