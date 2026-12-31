@@ -11,4 +11,10 @@ public class StudentService {
         return student;
 //        throw new RuntimeException("error occured");
     }
+
+    public String getStudent(String s){
+//        String s = "all data";
+        System.out.println(s);
+        return s;
+    }
 }
