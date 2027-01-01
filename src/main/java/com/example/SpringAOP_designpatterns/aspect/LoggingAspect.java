@@ -87,10 +87,10 @@ public class LoggingAspect {
 //    }
 
     //it is valid
-    @Before("execution(* com.example.SpringAOP_designpatterns.service.StudentService.*(..))")
-    public void logBeforeMethod(){
-        System.out.println("logged before");
-    }
+//    @Before("execution(* com.example.SpringAOP_designpatterns.service.StudentService.*(..))")
+//    public void logBeforeMethod(){
+//        System.out.println("logged before");
+//    }
 
 //    //runs for specific class name
 //    @After("within(com.example.SpringAOP_designpatterns.service.StudentService..*)")
@@ -107,9 +107,19 @@ public class LoggingAspect {
 //    StudentService -> bean name is studentService
 
 //    runs for specific bean
-    @After("bean(studentService)")
-    public void logAfterMethod(){
-        System.out.println("logged after");
+//
+
+    //combining multiple designators
+//    @Before("within(specific class) && execution(all package)")
+
+    @Pointcut("within(com.example.SpringAOP_designpatterns.service..*)")
+    public void logPublicServiceMethod(){
+        // always empty
+    }
+
+    @Before("logPublicServiceMethod()")
+    public void logBeforeMethod(){
+        System.out.println("before called");
     }
 
 } 
