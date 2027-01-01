@@ -112,12 +112,15 @@ public class LoggingAspect {
     //combining multiple designators
 //    @Before("within(specific class) && execution(all package)")
 
-    @Pointcut("within(com.example.SpringAOP_designpatterns.service..*)")
-    public void logPublicServiceMethod(){
-        // always empty
-    }
+//    @Pointcut("within(com.example.SpringAOP_designpatterns.service..*)")
+//    public void logPublicServiceMethod(){
+//        // always empty
+//    }
 
-    @Before("logPublicServiceMethod()")
+
+    //otherwise insted of writing lengthy name
+    // we import the whole class as static and write it on top
+    @Before("com.example.SpringAOP_designpatterns.aspect.ApplicationPointcuts.conrollerLayer()")
     public void logBeforeMethod(){
         System.out.println("before called");
     }
